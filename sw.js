@@ -1,5 +1,5 @@
-const CACHE='saldo-shell-20261203-v2';
-const assets=['./','index.html','ledger.js','xlsx.js','reports.js','catalog.js','forms.js','app.js','style.css','layout.css','manifest.webmanifest','192.png','180.png','512.png','contours.svg'];
+const CACHE='saldo-shell-20261203-tricount-v3';
+const assets=['./','index.html','ledger.js','xlsx.js','reports.js','catalog.js','forms.js','tricount.js','app.js','style.css','layout.css','manifest.webmanifest','192.png','180.png','512.png','contours.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('saldo-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith(caches.open(CACHE).then(async c=>(await c.match(event.request))||(event.request.mode==='navigate'&&['./','index.html'].some(p=>new URL(p,self.registration.scope).pathname===new URL(event.request.url).pathname)?await c.match('./index.html'):null)||fetch(event.request)))});

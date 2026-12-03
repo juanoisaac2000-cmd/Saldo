@@ -47,6 +47,8 @@
   }
   function entries(s,o) {
     const x = source(s,o);
+    // Una importación histórica carece de cuenta de pago confirmada.
+    if(x?.tricount?.historyAccount && x.account===x.tricount.historyAccount && !x.card)return [];
     const out = [];
     const account = (id,delta) => out.push({kind:"account",id,delta});
     const card = (id,delta) => out.push({kind:"card",id,delta});

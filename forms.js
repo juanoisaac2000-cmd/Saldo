@@ -286,6 +286,7 @@
             else if(d.type==='openInvest') state.positions.find(x=>x.id===pid).cost=cost;
             const i=state.ops.findIndex(x=>x.id===opId);
             if(editing && i<0) throw Error('Esta operación ya se eliminó.');
+            if(i>=0 && state.ops[i].tricount)o.tricount=state.ops[i].tricount;
             if(i>=0) state.ops[i]=o;else state.ops.push(o);
             if(d.type==='expense' && editing) for(const r of state.ops.filter(x=>x.original===o.id)) {
               for(const key of ['account','card','category','merchant']) {
