@@ -1,4 +1,4 @@
-const CACHE='saldo-shell-20261203-tricount-v3';
+const CACHE='saldo-shell-20261203-caja-v6';
 const assets=['./','index.html','ledger.js','xlsx.js','reports.js','catalog.js','forms.js','tricount.js','app.js','style.css','layout.css','manifest.webmanifest','192.png','180.png','512.png','contours.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('saldo-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

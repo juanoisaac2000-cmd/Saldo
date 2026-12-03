@@ -132,7 +132,8 @@
     const balances = snapshot(s,cut);
     const total = list => round(s,currency,s[list].filter(x=>x.cur===currency).reduce((sum,x)=>sum+balances[list][x.id],0));
     const available = total("accounts"), invested = total("positions"), debt = total("cards");
-    return {available,invested,debt,net:round(s,currency,available+invested-debt)};
+    const q=s.sharedSummary?.sharedDebt; const personalDebt=q && q.currency===currency && q.date<=cut && Number.isFinite(q.amount) ? q.amount : 0;
+    return {available,invested,debt,personalDebt,net:round(s,currency,available+invested-debt-personalDebt)};
   }
   function ensure(ok,message) { if (!ok) throw new Error(message); }
   function validDate(value) {
